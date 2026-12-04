@@ -104,3 +104,5 @@ Block open-sourced a version at `block/review` on GitHub, with 6 review agents a
 - [[ai_coding_agents_20_agent_workflow_summary]]
 - [[Harness-engineering]]
 - [[software-factory]]
+- [[ureview-uber-code-review]]
+- [[should-this-merge-merge-risk]]

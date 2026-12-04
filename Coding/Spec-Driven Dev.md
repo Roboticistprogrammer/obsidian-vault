@@ -86,3 +86,7 @@ Supporting older foundations include BDD tools, OpenAPI/Swagger, GraphQL SDL, Pr
 ## Practical Takeaway
 
 Use SDD when AI-assisted development needs durable alignment between product intent, implementation, and tests. For most teams, the strongest approach is **spec-anchored development**: write clear specs, turn acceptance criteria into enforceable checks, keep code maintainable, and use tools to preserve the loop rather than outsourcing judgment.
+
+## Related
+
+- [[egm-vs-speckit-openspec-superpowers]]: video comparing Spec Kit, OpenSpec, Superpowers and Elephant-Goldfish (EGM)
