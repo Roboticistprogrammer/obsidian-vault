@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Usage: .tools/yt-transcript <youtube-url-or-id> [out-file]
+# Prints "title|channel|duration" then writes the plain transcript to out-file (default: stdout).
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+URL="$1"
+ID="$(printf '%s' "$URL" | sed -E 's#.*(v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11}).*#\2#')"
+timeout 60 "$DIR/venv/bin/yt-dlp" -q --no-warnings --skip-download --print "%(title)s|%(channel)s|%(duration_string)s" "https://www.youtube.com/watch?v=$ID" >&2 || true
+timeout 120 "$DIR/venv/bin/python" -I -c '
+import sys
+from youtube_transcript_api import YouTubeTranscriptApi
+t = YouTubeTranscriptApi().fetch(sys.argv[1], languages=["en","en-US","en-GB"])
+out = " ".join(s.text for s in t)
+if len(sys.argv) > 2: open(sys.argv[2], "w").write(out)
+else: print(out)
+' "$ID" ${2:+"$2"}
